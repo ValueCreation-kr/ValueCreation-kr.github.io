@@ -1,0 +1,7 @@
+{
+  "version": "1.0.2",
+  "versionCode": 3,
+  "message": "자동 업데이트 기능이 추가된 새 버전이에요.",
+  "force": false,
+  "url": "https://github.com/ValueCreation-kr/ValueCreation-kr.github.io/releases/latest/download/savethemoney.apk"
+}
