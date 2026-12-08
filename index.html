@@ -25,7 +25,9 @@
   .hero p{margin-top:10px;font-size:15px;opacity:.85;position:relative;z-index:1}
   .btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;background:#fff;color:var(--p);font-weight:800;font-size:18px;padding:17px;border-radius:16px;text-decoration:none;position:relative;z-index:1;box-shadow:0 10px 24px rgba(0,0,0,.2)}
   .btn svg{width:22px;height:22px}
-  .meta{margin-top:12px;font-size:13px;opacity:.75;position:relative;z-index:1}
+  .ver{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;position:relative;z-index:1}
+  .ver b{color:#F2C75C;font-weight:900}
+  .meta{margin-top:8px;font-size:13px;opacity:.75;position:relative;z-index:1}
   section{margin-top:26px}
   h2{font-size:19px;font-weight:800;margin-bottom:14px}
   .steps{list-style:none;display:grid;gap:10px}
@@ -53,6 +55,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
       안드로이드 앱 다운로드
     </a>
+    <div class="ver" id="ver">최신 버전 <b>v1.0.2</b></div>
     <div class="meta">Android 7.0 이상 · 약 66MB</div>
     <div class="pc" id="pc">PC에서 보고 계신가요? 휴대폰 카메라로 QR코드를 찍어 이 페이지를 열어 주세요.</div>
   </div>
@@ -83,6 +86,10 @@
   </footer>
 </div>
 <script>
+  // 버전 표시: version.json 값을 읽어 자동으로 바꿈 (못 읽으면 위에 적힌 값 그대로)
+  fetch('version.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (v) {
+    if (v && v.version) document.querySelector('#ver b').textContent = 'v' + v.version;
+  }).catch(function () {});
   // PC에서는 휴대폰으로 열도록 안내
   if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) document.getElementById('pc').style.display = 'block';
   // 아이폰에서는 버튼 대신 안내
