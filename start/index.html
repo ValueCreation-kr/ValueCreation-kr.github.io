@@ -13,87 +13,183 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  :root{--p:#6C1B98;--tint:#F4ECFA;--line:#DDDDE5;--ink:#222;--sub:#888}
+  :root{--p:#6C1B98;--pd:#4A1170;--tint:#F4ECFA;--gold:#F2C75C;--line:#DDDDE5;--ink:#222;--sub:#888}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{background:#fff}
+  html,body{background:#fff;height:100%}
   body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
-  .app{max-width:520px;margin:0 auto;min-height:100vh;background:#fff}
-  @media(min-width:560px){body{background:#F4F1F7}.app{box-shadow:0 0 40px rgba(60,20,90,.08)}}
-  .hero{background:var(--p);padding:calc(22px + env(safe-area-inset-top)) 24px 26px}
-  .hero img{width:210px;height:auto;display:block}
-  .hero p{color:#EBDDF5;font-size:15px;margin-top:12px}
-  .body{padding:4px 20px 40px}
+
+  /* ───── 시작 애니메이션 (앱 오프닝과 같은 연출) ───── */
+  #intro{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+  #intro.out .stage{animation:introOut .45s cubic-bezier(.55,0,1,.45) forwards}
+  #intro.gone{animation:fadeAway .35s .1s ease forwards}
+  .stage{display:flex;flex-direction:column;align-items:center;padding-bottom:40px;position:relative}
+  .ripples{position:absolute;left:50%;top:var(--logo-mid,90px);width:0;height:0}
+  .ripples i{position:absolute;width:var(--rw);height:var(--rw);left:calc(var(--rw)/-2);top:calc(var(--rw)/-2);border-radius:50%;border:2px solid var(--p);background:rgba(108,27,152,.04);opacity:0;animation:ripple 2.1s cubic-bezier(.25,.46,.45,.94) infinite}
+  .ripples i:nth-child(2){animation-delay:.7s}.ripples i:nth-child(3){animation-delay:1.4s}
+  .logo{position:relative;width:var(--lw);height:calc(var(--lw)*.6755);transform:translateX(calc(var(--lw)*.0670));opacity:0;animation:logoIn .7s .15s cubic-bezier(.34,1.56,.64,1) forwards}
+  .logo>img{width:100%;height:100%;display:block}
+  .coin{position:absolute;left:calc(var(--lw)*.9817);top:calc(var(--lw)*.6755*.7819);width:calc(var(--lw)*.1523);height:calc(var(--lw)*.1523);perspective:600px;opacity:0;animation:coinDrop .8s .75s cubic-bezier(.34,1.7,.5,1) forwards}
+  .coin img{width:100%;height:100%;display:block;animation:spin .9s .75s cubic-bezier(.22,1,.36,1) both}
+  .coin::before{content:"";position:absolute;inset:-60%;border-radius:50%;background:var(--gold);opacity:0;animation:glow .78s 1.55s ease-out}
+  .badge{margin-top:34px;padding:8px 16px;border-radius:999px;background:#F3ECFB;border:1px solid #E2D3F5;color:var(--p);font-size:14px;font-weight:800;letter-spacing:.5px;opacity:0;animation:fadeUp .52s 1.55s cubic-bezier(.22,1,.36,1) forwards}
+  .slogan{margin-top:14px;position:relative;overflow:hidden;font-size:20px;font-weight:800;letter-spacing:-.3px;padding:0 4px;opacity:0;animation:fadeUp .56s 2.07s cubic-bezier(.22,1,.36,1) forwards}
+  .slogan em,.big em{font-style:normal;color:var(--p)}
+  .slogan::after{content:"";position:absolute;top:-20px;left:0;width:40px;height:80px;background:rgba(255,255,255,.8);transform:translateX(-120px) rotate(20deg);animation:shine .9s 2.63s ease-in-out forwards}
+  .gc{position:absolute;bottom:48px;width:min(34vw,170px);opacity:0;animation:fadeUp .6s 2.63s cubic-bezier(.22,1,.36,1) forwards}
+  .skip{position:absolute;right:18px;top:calc(16px + env(safe-area-inset-top));font-size:13px;color:#aaa}
+
+  @keyframes ripple{0%{opacity:0;transform:scale(.4)}15%{opacity:.35}100%{opacity:0;transform:scale(2.4)}}
+  @keyframes logoIn{from{opacity:0;transform:translateX(calc(var(--lw)*.0670)) scale(.82)}to{opacity:1;transform:translateX(calc(var(--lw)*.0670)) scale(1)}}
+  @keyframes coinDrop{0%{opacity:0;transform:translateY(calc(var(--lw)*-.95))}20%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(1080deg)}}
+  @keyframes glow{0%{opacity:0;transform:scale(.6)}33%{opacity:.55;transform:scale(1.2)}100%{opacity:0;transform:scale(1.2)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes shine{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateX(380px) rotate(20deg)}}
+  @keyframes introOut{to{opacity:0;transform:scale(1.06)}}
+  @keyframes fadeAway{to{opacity:0;visibility:hidden}}
+
+  /* ───── 본문: 휴대폰은 세로 한 줄 ───── */
+  .page{min-height:100%;display:flex;flex-direction:column}
+  .side{background:var(--p);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 24px 26px;position:relative;overflow:hidden}
+  .side .mark{width:210px;height:auto;display:block}
+  .side .sub{color:#EBDDF5;font-size:15px;margin-top:12px}
+  .side .big,.side .desc,.side .deco,.side .pills{display:none}
+  .main{flex:1;background:#fff}
+  .form{max-width:520px;margin:0 auto;padding:4px 20px 40px}
+
   .label{font-size:15px;font-weight:700;margin:24px 0 10px}
   .seg{display:flex;gap:8px}
-  .seg button{flex:1;font:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 6px;cursor:pointer;color:#555;transition:background .15s,border-color .15s}
+  .seg button{flex:1;font:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 6px;cursor:pointer;color:#555;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s}
   .seg button b{display:block;font-size:17px;font-weight:600}
   .seg button span{display:block;font-size:12px;color:#999;margin-top:4px}
-  .seg button.on{border-color:var(--p);background:var(--tint);color:var(--p)}
+  .seg button:active{transform:scale(.97)}
+  .seg button.on{border-color:var(--p);background:var(--tint);color:var(--p);box-shadow:0 6px 16px rgba(108,27,152,.12)}
   .seg button.on b{font-weight:800}
   .seg button.on span{color:var(--p)}
+  .seg button.pop{animation:pop .32s cubic-bezier(.34,1.56,.64,1)}
   .seg.biz button{padding:16px 6px}
-  .warn{display:none;margin-top:12px;font-size:13px;line-height:1.55;color:#B5470B;background:#FFF4EC;border-radius:10px;padding:10px 12px}
+  @keyframes pop{0%{transform:scale(.95)}100%{transform:scale(1)}}
+  .warn{max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .3s,margin .3s;font-size:13px;line-height:1.55;color:#B5470B;background:#FFF4EC;border-radius:10px;padding:0 12px}
+  .warn.show{max-height:90px;opacity:1;margin-top:12px;padding:10px 12px}
+
   .steps{margin-top:26px;border:1px solid #EEEEF3;border-radius:14px;background:#FAFAFD;padding:16px}
   .steps h3{font-size:14px;font-weight:800;margin-bottom:10px}
   .steps ol{list-style:none;counter-reset:s;display:grid;gap:9px}
   .steps li{counter-increment:s;position:relative;padding-left:30px;font-size:14px;line-height:1.5;color:#444}
   .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:var(--p);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
-  .cta{display:block;width:100%;margin-top:24px;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-size:18px;font-weight:800;padding:17px;cursor:pointer;text-align:center;text-decoration:none}
-  .cta:active{opacity:.85}
+
+  .cta{position:relative;overflow:hidden;display:block;width:100%;margin-top:24px;border-radius:12px;background:var(--p);color:#fff;font-size:18px;font-weight:800;padding:17px;text-align:center;text-decoration:none;box-shadow:0 10px 24px rgba(108,27,152,.28);transition:transform .15s,box-shadow .2s}
+  .cta:active{transform:scale(.98)}
+  .cta::after{content:"";position:absolute;top:-30px;left:-80px;width:50px;height:120px;background:rgba(255,255,255,.35);transform:rotate(20deg);animation:ctaShine 3.6s 3.4s ease-in-out infinite}
+  @keyframes ctaShine{0%{left:-80px}35%,100%{left:110%}}
   .foot{font-size:12.5px;color:var(--sub);text-align:center;margin-top:12px;line-height:1.55}
-  .app-link{display:flex;align-items:center;gap:12px;margin-top:28px;padding:14px;border:1px solid #EEEEF3;border-radius:14px;text-decoration:none;color:inherit}
+  .app-link{display:flex;align-items:center;gap:12px;margin-top:28px;padding:14px;border:1px solid #EEEEF3;border-radius:14px;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s}
   .app-link img{width:42px;height:42px;border-radius:10px}
   .app-link b{display:block;font-size:14px}
   .app-link span{font-size:12.5px;color:var(--sub)}
   .app-link i{margin-left:auto;font-style:normal;color:var(--p);font-weight:800;font-size:14px;white-space:nowrap}
   footer{margin-top:30px;font-size:11.5px;line-height:1.7;color:#999;text-align:center}
+
+  /* 본문 등장: 아래에서 살짝 떠오르며 차례로 */
+  .rise{opacity:0;transform:translateY(18px)}
+  body.ready .rise{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--d,0) * 70ms)}
+
+  /* ───── 컴퓨터: 가로 두 칸 ───── */
+  @media (min-width:900px){
+    html,body{overflow:hidden}
+    .page{flex-direction:row;height:100vh}
+    .side{flex:1.15;display:flex;flex-direction:column;justify-content:center;padding:56px 64px;background:radial-gradient(120% 90% at 85% 15%,#8A2BBE 0%,var(--p) 45%,var(--pd) 100%)}
+    .side .mark{width:230px;position:absolute;top:44px;left:64px}
+    .side .big{display:block;font-size:clamp(40px,3.9vw,58px);font-weight:900;line-height:1.22;letter-spacing:-1.5px;position:relative;z-index:1}
+    .side .big em{color:var(--gold)}
+    .side .sub{font-size:19px;margin-top:20px;position:relative;z-index:1}
+    .side .pills{display:flex;gap:10px;margin-top:32px;position:relative;z-index:1;flex-wrap:wrap}
+    .side .pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+    .side .deco{display:block;position:absolute;right:7%;bottom:10%;width:clamp(130px,13vw,200px);aspect-ratio:1}
+    .deco .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);opacity:0;animation:ripple 3s ease-out infinite}
+    .deco .ring:nth-child(2){animation-delay:1s}.deco .ring:nth-child(3){animation-delay:2s}
+    .deco img{position:absolute;inset:18%;width:64%;height:64%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3));animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+    .main{flex:1;display:flex;align-items:center;justify-content:center;overflow-y:auto;background:#FBF9FD}
+    .form{width:100%;max-width:460px;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(60,20,90,.12);padding:12px 34px 30px;margin:40px}
+    .seg button:hover{border-color:#B892D3}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(108,27,152,.35)}
+    .app-link:hover{border-color:#D9C5EA;box-shadow:0 8px 20px rgba(60,20,90,.08)}
+    footer{margin-top:22px}
+  }
+  @media (min-width:900px) and (max-height:760px){
+    .form{padding:4px 30px 22px}.label{margin:16px 0 8px}.steps{margin-top:18px;padding:12px 14px}.cta{margin-top:18px}.app-link{margin-top:18px}footer{display:none}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    #intro{display:none}.rise{opacity:1;transform:none}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="hero">
-    <img src="wordmark.png" alt="세이브더머니">
-    <p>최근 5년간 돌려받지 못한 환급금, 3분이면 확인</p>
-  </header>
+<!-- 시작 애니메이션: 처음 방문 때 한 번, 화면을 누르면 건너뜀 -->
+<div id="intro" aria-hidden="true">
+  <span class="skip">건너뛰기</span>
+  <div class="stage">
+    <div class="ripples"><i></i><i></i><i></i></div>
+    <div class="logo"><img src="stm_text.png" alt=""><div class="coin"><img src="coin.png" alt=""></div></div>
+    <div class="badge">경정청구 간편인증 프로그램</div>
+    <div class="slogan">숨은 가치, 다시 찾는 <em>가치</em></div>
+  </div>
+  <img class="gc" src="gc_logo.png" alt="">
+</div>
 
-  <main class="body">
-    <div class="label">조회 서버</div>
-    <div class="seg" id="server">
-      <button type="button" data-v="s1" class="on"><b>서버1</b><span>택스메이트</span></button>
-      <button type="button" data-v="s2"><b>서버2</b><span>택스봇</span></button>
+<div class="page">
+  <section class="side">
+    <img class="mark rise" style="--d:0" src="wordmark.png" alt="세이브더머니">
+    <h1 class="big rise" style="--d:1">숨은 가치,<br>다시 찾는 <em>가치</em></h1>
+    <p class="sub rise" style="--d:1">최근 5년간 돌려받지 못한 환급금, 3분이면 확인</p>
+    <div class="pills rise" style="--d:2"><span>설치 없이 바로</span><span>카카오톡 간편인증</span><span>수임동의 없이</span></div>
+    <div class="deco" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><img src="coin.png" alt=""></div>
+  </section>
+
+  <main class="main">
+    <div class="form">
+      <div class="label rise" style="--d:2">조회 서버</div>
+      <div class="seg rise" style="--d:3" id="server">
+        <button type="button" data-v="s1" class="on"><b>서버1</b><span>택스메이트</span></button>
+        <button type="button" data-v="s2"><b>서버2</b><span>택스봇</span></button>
+      </div>
+
+      <div class="label rise" style="--d:4">사업자 유형</div>
+      <div class="seg biz rise" style="--d:5" id="biz">
+        <button type="button" data-v="priv" class="on"><b>개인사업자</b></button>
+        <button type="button" data-v="corp"><b>법인사업자</b></button>
+      </div>
+      <div class="warn" id="warn">택스봇의 법인사업자 조회는 <b>PC에서만</b> 진행할 수 있어요. 휴대폰이라면 서버1(택스메이트)을 이용해 주세요.</div>
+
+      <div class="steps rise" style="--d:6">
+        <h3>이렇게 진행돼요</h3>
+        <ol>
+          <li>아래 버튼을 누르면 선택한 서버의 조회 화면이 열려요.</li>
+          <li>대표자 정보를 입력하고 약관에 동의해 주세요.</li>
+          <li>카카오톡 간편인증을 하면 조회가 완료돼요.</li>
+        </ol>
+      </div>
+
+      <a class="cta rise" style="--d:7" id="go" href="https://kshtax.etaxmate.co.kr/TAX_CFR_011000">내 환급여부 조회하기</a>
+      <p class="foot rise" style="--d:8">설치 없이 아이폰·갤럭시·PC 어디서나 이용할 수 있어요.</p>
+
+      <a class="app-link rise" style="--d:9" id="applink" href="../">
+        <img src="../icon.png" alt="">
+        <div><b>안드로이드 앱으로 더 간편하게</b><span>정보를 한 번만 입력하면 자동으로 채워져요</span></div>
+        <i>앱 받기 ›</i>
+      </a>
+
+      <footer class="rise" style="--d:9">
+        (주)가치창출 · 세이브더머니<br>
+        사업자등록번호 363-86-03576 · 문의 010-3038-3493
+      </footer>
     </div>
-
-    <div class="label">사업자 유형</div>
-    <div class="seg biz" id="biz">
-      <button type="button" data-v="priv" class="on"><b>개인사업자</b></button>
-      <button type="button" data-v="corp"><b>법인사업자</b></button>
-    </div>
-    <div class="warn" id="warn">택스봇의 법인사업자 조회는 <b>PC에서만</b> 진행할 수 있어요. 휴대폰이라면 서버1(택스메이트)을 이용해 주세요.</div>
-
-    <div class="steps">
-      <h3>이렇게 진행돼요</h3>
-      <ol>
-        <li>아래 버튼을 누르면 선택한 서버의 조회 화면이 열려요.</li>
-        <li>대표자 정보를 입력하고 약관에 동의해 주세요.</li>
-        <li>카카오톡 간편인증을 하면 조회가 완료돼요.</li>
-      </ol>
-    </div>
-
-    <a class="cta" id="go" href="https://kshtax.etaxmate.co.kr/TAX_CFR_011000">내 환급여부 조회하기</a>
-    <p class="foot">설치 없이 아이폰·갤럭시·PC 어디서나 이용할 수 있어요.</p>
-
-    <a class="app-link" id="applink" href="../">
-      <img src="../icon.png" alt="">
-      <div><b>안드로이드 앱으로 더 간편하게</b><span>정보를 한 번만 입력하면 자동으로 채워져요</span></div>
-      <i>앱 받기 ›</i>
-    </a>
-
-    <footer>
-      (주)가치창출 · 세이브더머니<br>
-      사업자등록번호 363-86-03576 · 문의 010-3038-3493
-    </footer>
   </main>
 </div>
+
 <script>
   var PAGES = {
     s1: { priv: 'https://kshtax.etaxmate.co.kr/TAX_CFR_011000', corp: 'https://kshtax.etaxmate.co.kr/TAX_CFR_012000' },
@@ -103,22 +199,40 @@
   var isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
   function render() {
     ['server', 'biz'].forEach(function (k) {
-      document.querySelectorAll('#' + k + ' button').forEach(function (b) {
-        b.classList.toggle('on', b.dataset.v === state[k]);
-      });
+      document.querySelectorAll('#' + k + ' button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === state[k]); });
     });
     document.getElementById('go').href = PAGES[state.server][state.biz];
-    document.getElementById('warn').style.display = (state.server === 's2' && state.biz === 'corp' && isMobile) ? 'block' : 'none';
+    document.getElementById('warn').classList.toggle('show', state.server === 's2' && state.biz === 'corp' && isMobile);
   }
   ['server', 'biz'].forEach(function (k) {
     document.getElementById(k).addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       state[k] = b.dataset.v; render();
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
     });
   });
-  // 아이폰에서는 앱 안내 숨김 (안드로이드 전용)
   if (/iPhone|iPad/i.test(navigator.userAgent)) document.getElementById('applink').style.display = 'none';
   render();
+
+  // 시작 애니메이션 크기: 화면 폭에 맞춤 (앱과 같은 비율)
+  var intro = document.getElementById('intro');
+  var lw = Math.min(window.innerWidth * 0.58, 300);
+  intro.style.setProperty('--lw', lw + 'px');
+  intro.style.setProperty('--rw', (lw * 1.1) + 'px');
+  intro.style.setProperty('--logo-mid', (lw * 0.6755 / 2) + 'px');
+
+  var ended = false;
+  function endIntro() {
+    if (ended) return; ended = true;
+    try { sessionStorage.setItem('stm_intro', '1'); } catch (e) {}
+    intro.classList.add('out');
+    setTimeout(function () { intro.classList.add('gone'); document.body.classList.add('ready'); }, 300);
+    setTimeout(function () { intro.remove(); }, 900);
+  }
+  var seen = false; try { seen = sessionStorage.getItem('stm_intro') === '1'; } catch (e) {}
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduced) { intro.remove(); document.body.classList.add('ready'); }
+  else { intro.addEventListener('click', endIntro); setTimeout(endIntro, 4200); }
 </script>
 </body>
 </html>
