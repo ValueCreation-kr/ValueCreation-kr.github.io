@@ -113,6 +113,8 @@
   .flow li::before{content:counter(f);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--p);color:var(--p);font-size:12px;font-weight:800;display:grid;place-items:center;z-index:1}
   .flow li.req{font-weight:700;color:var(--ink)}
   .flow li.req::before{background:var(--p);color:#fff}
+  .pnote{margin-top:10px;font-size:12px;line-height:1.5;color:var(--sub)}
+  .flow .pnote{padding-left:36px}
   .flow .note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--sub)}
   .flow .duty{margin-top:10px;background:var(--tint);color:var(--pd)}
   .flow .duty i{background:var(--p);color:#fff}
@@ -156,6 +158,7 @@
     .sflow li.req{color:#fff;font-weight:700}
     .sflow li.req::before{background:var(--gold);color:var(--pd)}
     .sflow .star{color:var(--gold)}
+    .sflow .pnote{color:#D9C5EA;font-size:12px}
     .sflow .duty{grid-column:1/-1;background:rgba(0,0,0,.2);color:#fff;font-size:14.5px}
     .sflow .duty i{background:var(--gold);color:var(--pd)}
     .sflow .duty small{display:block;font-size:12px;font-weight:500;color:#D9C5EA;margin-top:2px}
@@ -207,17 +210,18 @@
     <div class="sflow">
       <h3>서비스 진행 과정</h3>
       <div class="ph" style="--d:3">
-        <div class="ph-head"><span class="tag free">무료</span><b>예상 환급액 검증</b></div>
+        <div class="ph-head"><span class="tag free">무료</span><b>예상 환급금 유무 간편검증</b></div>
         <ol>
-          <li class="req">검증 의뢰 접수<b class="star">*</b></li>
+          <li>간편검증 선택 후 조회 진행</li>
           <li>간편인증으로 기초자료 수집</li>
-          <li>자료 분석 · 환급액 검증</li>
+          <li>간편검증을 통한 예상 환급금 유무 안내</li>
         </ol>
+        <p class="pnote">※ 심화검증 선택 시 예상 환급금 유무가 바로 안내되지 않습니다.</p>
       </div>
       <div class="ph" style="--d:4">
         <div class="ph-head"><span class="tag ask">의뢰 시</span><b>환급 절차 진행</b></div>
         <ol>
-          <li class="req">환급 절차 의뢰 접수<b class="star">*</b></li>
+          <li class="req">간편검증 또는 심화검증 이후 환급 절차 의뢰 접수<b class="star">*</b></li>
           <li>선택한 협력세무사에 자료 전달</li>
           <li>최종 검토 후 환급 안내</li>
         </ol>
@@ -229,10 +233,10 @@
 
   <main class="main">
     <div class="form">
-      <div class="label rise" style="--d:2">검증 서버</div>
+      <div class="label rise" style="--d:2">검증 방식</div>
       <div class="seg rise" style="--d:3" id="server">
-        <button type="button" data-v="s1" class="on"><b>서버1</b><span>택스메이트</span></button>
-        <button type="button" data-v="s2"><b>서버2</b><span>택스봇</span></button>
+        <button type="button" data-v="s2" class="on"><b>간편검증</b><span>결과 바로 확인</span></button>
+        <button type="button" data-v="s1"><b>심화검증</b><span>분석 후 결과 안내</span></button>
       </div>
 
       <div class="label rise" style="--d:4">사업자 유형</div>
@@ -240,35 +244,36 @@
         <button type="button" data-v="priv" class="on"><b>개인사업자</b></button>
         <button type="button" data-v="corp"><b>법인사업자</b></button>
       </div>
-      <div class="warn" id="warn">택스봇의 법인사업자 조회는 <b>PC에서만</b> 진행할 수 있어요. 휴대폰이라면 서버1(택스메이트)을 이용해 주세요.</div>
+      <div class="warn" id="warn">간편검증의 법인사업자 조회는 <b>PC에서만</b> 진행할 수 있어요. 휴대폰이라면 심화검증을 이용해 주세요.</div>
 
       <div class="steps rise" style="--d:6">
         <h3>자료수집 이렇게 진행돼요</h3>
         <ol>
-          <li>아래 버튼을 누르면 선택한 서버의 조회 화면이 열려요.</li>
+          <li>아래 버튼을 누르면 선택한 검증 방식의 조회 화면이 열려요.</li>
           <li>대표자 정보를 입력하고 약관에 동의해 주세요.</li>
-          <li>카카오톡 간편인증을 하면 예상 환급액 검증에 필요한 기초자료가 수집돼요.</li>
+          <li>카카오톡 간편인증을 하면 예상 환급금 검증에 필요한 기초자료가 수집돼요.</li>
         </ol>
       </div>
 
-      <a class="cta rise" style="--d:7" id="go" href="https://kshtax.etaxmate.co.kr/TAX_CFR_011000">내 예상 환급액 검증받기</a>
+      <a class="cta rise" style="--d:7" id="go" href="https://solution.kshtax.com/new/process1?corpType=priv">내 예상 환급액 검증받기</a>
       <p class="foot rise" style="--d:8">설치 없이 아이폰·갤럭시·PC 어디서나 이용할 수 있어요.</p>
 
       <div class="flow rise" style="--d:9" id="flow">
         <h3>서비스 진행 과정</h3>
         <p class="lead">검증은 무료, 환급 절차는 의뢰하신 경우에만 진행돼요.</p>
         <div class="phase">
-          <div class="ph-head"><span class="tag free">무료</span><b>예상 환급액 검증</b></div>
+          <div class="ph-head"><span class="tag free">무료</span><b>예상 환급금 유무 간편검증</b></div>
           <ol>
-            <li class="req" style="--i:0">예상 환급액 검증 고객 의뢰 접수<b class="star">*</b></li>
-            <li style="--i:1">간편인증을 통해 예상 환급액 검증에 필요한 기초자료 수집</li>
-            <li style="--i:2">수집 자료 분석 및 예상 환급액 검증</li>
+            <li style="--i:0">간편검증 선택 후 조회 진행</li>
+            <li style="--i:1">간편인증으로 기초자료 수집</li>
+            <li style="--i:2">간편검증을 통한 예상 환급금 유무 안내</li>
           </ol>
+          <p class="pnote">※ 심화검증 선택 시 예상 환급금 유무가 바로 안내되지 않습니다.</p>
         </div>
         <div class="phase">
           <div class="ph-head"><span class="tag ask">의뢰 시</span><b>환급 절차 진행</b></div>
           <ol>
-            <li class="req" style="--i:4">환급 절차 진행 고객 의뢰 접수<b class="star">*</b></li>
+            <li class="req" style="--i:4">간편검증 또는 심화검증 이후 환급 절차 의뢰 접수<b class="star">*</b></li>
             <li style="--i:5">1차 검증 자료를 고객이 선택한 협력 세무사 사무실에 전달</li>
             <li style="--i:6">예상 환급세액 최종 검토 후 환급 절차 안내</li>
           </ol>
@@ -296,7 +301,7 @@
     s1: { priv: 'https://kshtax.etaxmate.co.kr/TAX_CFR_011000', corp: 'https://kshtax.etaxmate.co.kr/TAX_CFR_012000' },
     s2: { priv: 'https://solution.kshtax.com/new/process1?corpType=priv', corp: 'https://solution.kshtax.com/new/process1?corpType=corp' }
   };
-  var state = { server: 's1', biz: 'priv' };
+  var state = { server: 's2', biz: 'priv' };
   var isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
   function render() {
     ['server', 'biz'].forEach(function (k) {
